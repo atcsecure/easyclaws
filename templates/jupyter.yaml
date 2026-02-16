@@ -1,0 +1,26 @@
+#cloud-config
+packages:
+  - python3-pip
+  - python3-venv
+write_files:
+  - path: /etc/systemd/system/jupyter.service
+    content: |
+      [Unit]
+      Description=Jupyter Notebook
+      After=network.target
+
+      [Service]
+      Type=simple
+      User=ubuntu
+      WorkingDirectory=/home/ubuntu
+      ExecStart=/home/ubuntu/.local/bin/jupyter notebook --ip=0.0.0.0 --port=8888 --no-browser --NotebookApp.token='' --NotebookApp.password=''
+      Restart=on-failure
+      RestartSec=5
+
+      [Install]
+      WantedBy=multi-user.target
+runcmd:
+  - sudo -u ubuntu pip install --user jupyter numpy pandas matplotlib
+  - systemctl daemon-reload
+  - systemctl enable jupyter
+  - systemctl start jupyter

@@ -1,0 +1,9 @@
+#cloud-config
+packages:
+  - htop
+  - tmux
+  - vim
+  - jq
+  - tree
+  - net-tools
+  - unzip

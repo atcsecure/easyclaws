@@ -1,0 +1,26 @@
+#cloud-config
+# Base VM configuration
+#
+# SECURITY: Before deploying, customize this file with your SSH key!
+# See base.yaml.example for more details.
+
+users:
+  - default
+  - name: ubuntu
+    ssh_authorized_keys:
+      # ADD YOUR SSH PUBLIC KEY HERE
+      # Example: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAA... your@email.com
+      - YOUR_SSH_PUBLIC_KEY_HERE
+
+ssh_pwauth: true
+chpasswd:
+  users:
+    - name: ubuntu
+      password: changeme
+      type: text
+  expire: false
+
+timezone: America/New_York
+resize_rootfs: true
+package_update: true
+package_upgrade: true

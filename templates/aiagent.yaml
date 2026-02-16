@@ -1,0 +1,74 @@
+#cloud-config
+
+# Core tools for autonomous AI agent operation
+packages:
+  # ─── Code search & navigation ─────────────────────────────────
+  - ripgrep                # rg — fast regex search across codebases
+  - fd-find                # fdfind → fd — fast file finder
+  - bat                    # batcat → bat — syntax-highlighted cat
+  - fzf                    # fuzzy finder for pipelines
+  - silversearcher-ag      # ag — another fast code searcher
+
+  # ─── Data processing ──────────────────────────────────────────
+  - jq                     # JSON processor
+  - sqlite3                # lightweight relational DB for agent state
+  - xmlstarlet             # XML processing from CLI
+
+  # ─── Build & compilation ───────────────────────────────────────
+  - build-essential        # gcc, g++, make — native extension compilation
+  - pkg-config             # library discovery for builds
+  - cmake                  # cross-platform build system
+  - python3-venv           # isolated Python environments
+  - python3-pip            # Python package manager
+
+  # ─── Containers ────────────────────────────────────────────────
+  - docker.io              # container runtime
+  - docker-compose         # multi-container orchestration
+
+  # ─── Network & HTTP ────────────────────────────────────────────
+  - httpie                 # human-friendly HTTP client (http/https)
+  - socat                  # multipurpose network relay
+  - ncat                   # modern netcat
+  - rsync                  # efficient file sync
+  - wget                   # file downloads
+
+  # ─── Debugging & introspection ─────────────────────────────────
+  - strace                 # system call tracer
+  - lsof                   # list open files/ports/sockets
+  - shellcheck             # bash script linter
+
+  # ─── File watching & automation ────────────────────────────────
+  - entr                   # run commands when files change
+  - parallel               # GNU parallel — concurrent task execution
+  - moreutils              # sponge, ts, pee, etc. — pipeline glue
+
+  # ─── Disk & system ────────────────────────────────────────────
+  - ncdu                   # interactive disk usage analyzer
+  - duf                    # modern df replacement
+
+  # ─── Document & media processing ───────────────────────────────
+  - pandoc                 # universal document converter
+  - imagemagick            # image manipulation
+  - ffmpeg                 # audio/video processing
+
+  # ─── Database clients ──────────────────────────────────────────
+  - redis-tools            # redis-cli
+  - postgresql-client      # psql
+
+runcmd:
+  # ─── Symlinks for Ubuntu-renamed binaries ──────────────────────
+  - ln -sf /usr/bin/batcat /usr/local/bin/bat
+  - ln -sf /usr/bin/fdfind /usr/local/bin/fd
+
+  # ─── GitHub CLI ────────────────────────────────────────────────
+  - curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg | dd of=/usr/share/keyrings/githubcli-archive-keyring.gpg 2>/dev/null
+  - chmod go+r /usr/share/keyrings/githubcli-archive-keyring.gpg
+  - echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" > /etc/apt/sources.list.d/github-cli.list
+  - apt-get update -qq
+  - apt-get install -y gh
+
+  # ─── yq (YAML/TOML processor — like jq for YAML) ──────────────
+  - curl -fsSL "https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64" -o /usr/local/bin/yq && chmod +x /usr/local/bin/yq
+
+  # ─── Add ubuntu user to docker group ───────────────────────────
+  - usermod -aG docker ubuntu

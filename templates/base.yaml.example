@@ -1,0 +1,31 @@
+#cloud-config
+# Example base configuration for VM provisioning
+# Copy this to base.yaml and customize with your settings
+
+users:
+  - default
+  - name: ubuntu
+    ssh_authorized_keys:
+      # Add your SSH public key(s) here, one per line:
+      # - ssh-ed25519 AAAAC3Nza... your-key-comment
+      # - ssh-rsa AAAAB3NzaC1yc2... another-key
+      #
+      # Generate a key with: ssh-keygen -t ed25519 -C "your@email.com"
+      # Get your public key: cat ~/.ssh/id_ed25519.pub
+      - ${SSH_PUBLIC_KEY}
+
+# Password authentication (consider disabling for production)
+ssh_pwauth: true
+chpasswd:
+  users:
+    - name: ubuntu
+      # Change this password! Default is insecure.
+      # Or set environment variable: VM_USER_PASSWORD
+      password: ${VM_USER_PASSWORD:-changeme}
+      type: text
+  expire: false
+
+timezone: America/New_York
+resize_rootfs: true
+package_update: true
+package_upgrade: true

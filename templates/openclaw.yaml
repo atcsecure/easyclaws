@@ -1,0 +1,14 @@
+#cloud-config
+packages:
+  - git
+  - curl
+  - python3-virtualenv
+  - pkg-config
+  - libmysqlclient-dev
+runcmd:
+  - curl -fsSL https://deb.nodesource.com/setup_22.x | bash -
+  - apt-get install -y nodejs
+  - npm install -g pnpm
+  - npm install -g openclaw@latest
+  - sudo -u ubuntu git clone https://github.com/openclaw/openclaw /home/ubuntu/openclaw
+  - chown -R ubuntu:ubuntu /home/ubuntu/openclaw

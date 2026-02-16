@@ -1,0 +1,37 @@
+# Runtime files
+.deployed
+.seeds/
+*.iso
+
+# Large base images (document how to obtain instead)
+*.qcow2
+*.img
+
+# Old/legacy files
+seed/
+customIMG/
+lbuild.sh
+notes.txt
+cloudconfig.yaml
+
+# IDE and editor
+.claude/
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment and secrets
+.env
+.env.local
+secrets/
+*.pem
+*.key
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Personal configurations (use examples instead)
+base.yaml.personal

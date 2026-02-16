@@ -1,0 +1,5 @@
+#cloud-config
+swap:
+  filename: /swapfile
+  size: 2147483648
+  maxsize: 2147483648
